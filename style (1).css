@@ -1,1 +1,7 @@
+const botao = document.querySelector('#botaoInteracao');
+const mensagem = document.querySelector('#mensagem');
+
+botao.onclick = function () {
+    mensagem.textContent = 'Interação funcionando com sucesso!';
+};
 
