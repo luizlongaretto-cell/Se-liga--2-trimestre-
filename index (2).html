@@ -3,18 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minha Primeira Interação</title>
+    <title>Portal Tech & Games</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="container">
-        <h1>Bem-vindo ao meu projeto!</h1>
-        <p>Clique no botão abaixo para testar a interação com JavaScript:</p>
-        <button id="botaoInteracao">Clique aqui</button>
-        <p id="mensagem"></p>
+    <header>
+        <h1>Portal Tech & Games</h1>
+        <p>Notícias, artigos, imagens e jogos interativos</p>
+        <nav>
+            <button class="aba ativa" data-alvo="secao-noticias">Notícias</button>
+            <button class="aba" data-alvo="secao-artigos">Artigos</button>
+            <button class="aba" data-alvo="secao-jogo">Jogo Interativo</button>
+            <button id="btn-tema">Mudar Cor</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- SEÇÃO DE NOTÍCIAS COM IMAGENS -->
+        <section id="secao-noticias" class="conteudo ativo">
+            <h2>Últimas Notícias</h2>
+            <div class="grade">
+                <article class="card">
+                    <img src="https://unsplash.com" alt="Placa de circuito">
+                    <div class="card-texto">
+                        <span class="tag">Hardware</span>
+                        <h3>Novos processadores focados em IA</h3>
+                        <p>Fabricantes anunciam chips mais rápidos e econômicos para computadores pessoais e consoles portáteis.</p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="https://unsplash.com" alt="Controle de videogame">
+                    <div class="card-texto">
+                        <span class="tag">Games</span>
+                        <h3>Torneios de e-Sports batem recorde</h3>
+                        <p>Finais internacionais reúnem milhões de espectadores simultâneos e movimentam o cenário competitivo.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE ARTIGOS COM LEITURA EXPANSÍVEL -->
+        <section id="secao-artigos" class="conteudo">
+            <h2>Artigos em Destaque</h2>
+            <article class="artigo-box">
+                <img src="https://unsplash.com" alt="Código na tela">
+                <h3>Como funciona o desenvolvimento Web moderno?</h3>
+                <p>Todo site que você acessa na internet é construído sobre três pilares principais: HTML para a estrutura, CSS para o visual e JavaScript para a interatividade.</p>
+                <p id="texto-extra" class="escondido">Quando você clica em um botão, abre um menu ou joga direto no navegador, é o JavaScript manipulando o DOM (Document Object Model) em tempo real sem precisar recarregar a página inteira.</p>
+                <button id="btn-ler-mais">Ler artigo completo</button>
+            </article>
+        </section>
+
+        <!-- SEÇÃO DO JOGO INTERATIVO -->
+        <section id="secao-jogo" class="conteudo">
+            <h2>Mini-Jogo: Adivinhe o Número Secreto</h2>
+            <div class="jogo-box">
+                <p>O sistema escolheu um número entre <strong>1 e 20</strong>. Tente acertar!</p>
+                <div class="controles-jogo">
+                    <input type="number" id="palpite" min="1" max="20" placeholder="1 a 20">
+                    <button id="btn-chutar">Chutar</button>
+                    <button id="btn-reiniciar" class="secundario">Novo Jogo</button>
+                </div>
+                <p id="feedback-jogo">Digite um número e clique em Chutar.</p>
+                <p class="placar">Tentativas: <span id="tentativas">0</span></p>
+            </div>
+        </section>
     </main>
 
     <script src="main.js"></script>
 </body>
 </html>
-
