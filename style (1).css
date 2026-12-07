@@ -1,7 +1,76 @@
-const botao = document.querySelector('#botaoInteracao');
-const mensagem = document.querySelector('#mensagem');
+// 1. Navegação entre abas (Notícias, Artigos, Jogo)
+const abas = document.querySelectorAll('.aba');
+const secoes = document.querySelectorAll('.conteudo');
 
-botao.onclick = function () {
-    mensagem.textContent = 'Interação funcionando com sucesso!';
-};
+abas.forEach(aba => {
+    aba.addEventListener('click', () => {
+        abas.forEach(b => b.classList.remove('ativa'));
+        secoes.forEach(s => s.classList.remove('ativo'));
 
+        aba.classList.add('ativa');
+        const alvo = document.getElementById(aba.dataset.alvo);
+        alvo.classList.add('ativo');
+    });
+});
+
+// 2. Alternar tema claro/escuro
+const btnTema = document.getElementById('btn-tema');
+btnTema.addEventListener('click', () => {
+    document.body.classList.toggle('claro');
+});
+
+// 3. Botão "Ler mais" na aba de Artigos
+const btnLerMais = document.getElementById('btn-ler-mais');
+const textoExtra = document.getElementById('texto-extra');
+
+btnLerMais.addEventListener('click', () => {
+    textoExtra.classList.toggle('escondido');
+    if (textoExtra.classList.contains('escondido')) {
+        btnLerMais.textContent = 'Ler artigo completo';
+    } else {
+        btnLerMais.textContent = 'Mostrar menos';
+    }
+});
+
+// 4. Lógica do Jogo Interativo (Adivinhe o Número)
+let numeroSecreto = Math.floor(Math.random() * 20) + 1;
+let tentativas = 0;
+
+const inputPalpite = document.getElementById('palpite');
+const btnChutar = document.getElementById('btn-chutar');
+const btnReiniciar = document.getElementById('btn-reiniciar');
+const feedback = document.getElementById('feedback-jogo');
+const spanTentativas = document.getElementById('tentativas');
+
+btnChutar.addEventListener('click', () => {
+    const chute = Number(inputPalpite.value);
+
+    if (!chute || chute < 1 || chute > 20) {
+        feedback.textContent = 'Por favor, digite um número válido entre 1 e 20.';
+        return;
+    }
+
+    tentativas++;
+    spanTentativas.textContent = tentativas;
+
+    if (chute === numeroSecreto) {
+        feedback.textContent = `Parabéns! Você acertou o número ${numeroSecreto} em ${tentativas} tentativa(s)!`;
+        btnChutar.disabled = true;
+    } else if (chute < numeroSecreto) {
+        feedback.textContent = 'Tente um número MAIOR!';
+    } else {
+        feedback.textContent = 'Tente um número MENOR!';
+    }
+
+    inputPalpite.value = '';
+    inputPalpite.focus();
+});
+
+btnReiniciar.addEventListener('click', () => {
+    numeroSecreto = Math.floor(Math.random() * 20) + 1;
+    tentativas = 0;
+    spanTentativas.textContent = '0';
+    feedback.textContent = 'Novo jogo iniciado! Digite um número entre 1 e 20.';
+    btnChutar.disabled = false;
+    inputPalpite.value = '';
+});
